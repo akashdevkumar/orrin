@@ -1,5 +1,5 @@
-import{_t as e}from"./three.module-FHcumalD.js";import{_,d,h,l,u}from"./index-DXA3uiie.js";import{n,r,t}from"./pictureStage-rJKFkSd6.js";var i=`
-  ${n(l,u)}
+import{_t as e}from"./three.module-FHcumalD.js";import{d,f,g,u,v}from"./index-DZ4UGoxk.js";import{n,r,t}from"./pictureStage-dZnE__NC.js";var l=`
+  ${n(u,d)}
   uniform float snow;      // how much snow is falling, 0 to 1
   uniform vec2 tremble;    // how far the picture has shaken from its place
   uniform float seconds;
@@ -53,4 +53,4 @@ import{_t as e}from"./three.module-FHcumalD.js";import{_,d,h,l,u}from"./index-DX
 
     gl_FragColor = vec4(colour, 1.0);
   }
-`,a=5,o=.0022,f=3600,p=(e,_)=>Math.sin(e*47+_)*.5+Math.sin(e*71.3+_*2.1)*.3+Math.sin(e*29.7+_*3.7)*.4;function m(u,n){let{mood:m,restFrame:s,lastFrame:g,still:c}=n,v={snow:{value:0},tremble:{value:new e},seconds:{value:0},horizon:{value:n.horizon}},y=new r(n.moves,n.motion),b=new t({canvas:u,fragmentShader:i,frames:y,uniforms:v,frameAspect:l,safeArea:d}),x=0,S=0,C=0;return{resize(e,_,d){b.resize(e,_,d)},draw(e){y.show(e);let d=Math.min(e.seconds-C,.1);C=e.seconds,x=c?m.snow:h(x,m.snow,d,a),S=c?0:h(S,m.shake,d,a);let l=c?s:(e.index+e.between)*n.frameStep,u=g-s,r=_(s*.45,s*.8,l)*(1-_(s+u*.5,s+u*.7,l));v.snow.value=x*r;let t=e.seconds%f;return v.seconds.value=c?0:t,v.tremble.value.set(p(t,.4),p(t,2.6)*1.5).multiplyScalar(o*S),b.render(),!c&&(v.snow.value>0||x!==m.snow||S>0||S!==m.shake)},dispose(){b.dispose()}}}export{m as createSnowScene};
+`,i=5,c=.0022,o=3600,p=(e,d)=>Math.sin(e*47+d)*.5+Math.sin(e*71.3+d*2.1)*.3+Math.sin(e*29.7+d*3.7)*.4;function m(d,n){let{mood:m,restFrame:h,lastFrame:s,still:_}=n,a={snow:{value:0},tremble:{value:new e},seconds:{value:0},horizon:{value:n.horizon}},y=new r(n.moves,n.motion),b=new t({canvas:d,fragmentShader:l,frames:y,uniforms:a,frameAspect:u,safeArea:f}),x=0,S=0,C=0;return{resize(e,d,f){b.resize(e,d,f)},draw(e){y.show(e);let d=Math.min(e.seconds-C,.1);C=e.seconds,x=_?m.snow:g(x,m.snow,d,i),S=_?0:g(S,m.shake,d,i);let f=_?h:(e.index+e.between)*n.frameStep,u=s-h,r=v(h*.45,h*.8,f)*(1-v(h+u*.5,h+u*.7,f));a.snow.value=x*r;let t=e.seconds%o;return a.seconds.value=_?0:t,a.tremble.value.set(p(t,.4),p(t,2.6)*1.5).multiplyScalar(c*S),b.render(),!_&&(a.snow.value>0||x!==m.snow||S>0||S!==m.shake)},dispose(){b.dispose()}}}export{m as createSnowScene};
